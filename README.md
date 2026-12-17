@@ -4,10 +4,9 @@
 
 Official references:
 
-- [ARMv8 Instruction Set Overview](https://www.element14.com/community/servlet/JiveServlet/previewBody/41836-102-1-229511/ARM.Reference_Manual.pdf) (short, kinda outdated at this point)
-- [ARMv8 Architecture Reference Manual](https://developer.arm.com/docs/ddi0487/latest) (long)
-- [ARM A-Profile Exploration tools](https://developer.arm.com/products/architecture/cpu-architecture/a-profile/exploration-tools) (same as above, but in machine readable form)
-- [ARM System Architecture Software Standards](https://developer.arm.com/architectures/system-architectures/software-standards) (ABIs, extensions, etc.)
+- [ARMv8 Instruction Set Overview](https://www.cs.princeton.edu/courses/archive/fall19/cos217/reading/ArmInstructionSetOverview.pdf) (short, kinda outdated at this point)
+- [ARMv8 Architecture Reference Manual](https://support.arm.com/documentation/ddi0487/latest) (long)
+- [ARM A-Profile Exploration tools](https://support.arm.com/architectures/a-profile-architecture#Downloads) (same as above, but in machine readable form)
 - [Clang Pointer Authentication ABI](https://github.com/apple/llvm-project/blob/apple/main/clang/docs/PointerAuthentication.rst)
 
 My own doing:
@@ -18,33 +17,33 @@ My own doing:
 <!-- TODO: something about symbol stubs -->
 
 > [!TIP]
-> Both `infocenter.arm.com` and `developer.arm.com` are outright nightmares to navigate, and search engines don't help either. But if you have any ARM document as a PDF and want to check for a newer version, there is a neat trick. At the bottom of any page of the PDF, you should have a document identifier like so:
+> The ARM website is an absolute nightmare to navigate, and search engines don't help much either. But if you have any ARM document as a PDF and want to check for a newer version, there is a neat trick. At the bottom of any page of the PDF, you should have a document identifier like so:
 >
 > ![Screenshot](https://user-images.githubusercontent.com/1659374/60986368-9cc60100-a33f-11e9-8ee6-b7dd89f0231e.png)
 >
 > That should have the form `ARM XXX ddddX.x`. Take the three letters and following four digits, convert them to lower case (in this case, `ddi0406`) and construct an URL like so:  
-> `https://developer.arm.com/docs/XXXdddd/latest` (in this case `https://developer.arm.com/docs/ddi0406/latest`)
+> `https://support.arm.com/documentation/XXXdddd/latest` (in this case `https://support.arm.com/documentation/ddi0406/latest`)
 
 ## Internals
 
 **Mach-O**
 
-- m4b - [Mach-O binaries](http://www.m4b.io/reverse/engineering/mach/binaries/2015/03/29/mach-binaries.html)
-- Jonathan Levin - [DYLD DetaYLeD](http://www.newosxbook.com/articles/DYLD.html) <!-- Aug 2013 -->
-- Jonathan Levin - [Code Signing](http://www.newosxbook.com/articles/CodeSigning.pdf) <!-- April 2015 -->
+- m4b - [Mach-O binaries](https://www.m4b.io/reverse/engineering/mach/binaries/2015/03/29/mach-binaries.html)
+- Jonathan Levin - [DYLD DetaYLeD](https://www.newosxbook.com/articles/DYLD.html) <!-- Aug 2013 -->
+- Jonathan Levin - [Code Signing](https://www.newosxbook.com/articles/CodeSigning.pdf) <!-- April 2015 -->
 
 **Sandbox**
 
-- Jonathan Levin - The Apple Sandbox ([Video](https://youtu.be/mG715HcDgO8) and [Slides](http://newosxbook.com/files/HITSB.pdf)) <!-- Sep 2016 -->
+- Jonathan Levin - The Apple Sandbox ([Video](https://youtu.be/mG715HcDgO8) and [Slides](https://newosxbook.com/files/HITSB.pdf)) <!-- Sep 2016 -->
 - iBSparkes - [Breaking Entitlements](https://sparkes.zone/blog/ios/2018/04/06/diving-into-the-kernel-entitlements.html) <!-- Apr 2018 -->
 - stek29 - [Shenanigans, Shenanigans!](https://stek29.rocks/2018/12/11/shenanigans.html) <!-- Dec 2018 -->
-- argp - [vs com.apple.security.sandbox](https://census-labs.com/media/sandbox-argp-csw2019-public.pdf) <!-- March 2019 -->
+- argp - [vs com.apple.security.sandbox](https://web.archive.org/web/20260419180338/https://census-labs.com/media/sandbox-argp-csw2019-public.pdf) <!-- March 2019 -->
 
 **IPC**
 
 - Apple - Mach ([Overview](https://developer.apple.com/library/content/documentation/Darwin/Conceptual/KernelProgramming/Mach/Mach.html) and API documentation (inside the [XNU source](https://github.com/apple-oss-distributions/xnu) in `osfmk/man/index.html`))
 - nemo - [Mach and MIG](https://www.exploit-db.com/papers/13176/) (examples are outdated and for PPC/Intel, but descriptions are still accurate) <!-- 2006 -->
-- Ian Beer - Apple IPC ([Video](https://vimeo.com/127859750) and [Slides](https://thecyberwire.com/events/docs/IanBeer_JSS_Slides.pdf)) <!-- May 2015 -->
+- Ian Beer - Apple IPC ([Video](https://vimeo.com/127859750) and [Slides](https://web.archive.org/web/20261003174427/https://thecyberwire.com/events/docs/IanBeer_JSS_Slides.pdf)) <!-- May 2015 -->
 
 **File Systems**
 
@@ -66,11 +65,11 @@ My own doing:
 - xerub - [Tick Tock](https://xerub.github.io/ios/kpp/2017/04/13/tick-tock.html)
 - Siguza - [KTRR](https://blog.siguza.net/KTRR/)
 - Jonathan Levin - [Casa de PPL](http://newosxbook.com/articles/CasaDePPL.html)
-- Brandon Azad - KTRW: The journey to build a debuggable iPhone ([Blog Post](https://googleprojectzero.blogspot.com/2019/10/ktrw-journey-to-build-debuggable-iphone.html) and [Video](https://media.ccc.de/v/36c3-10806-ktrw_the_journey_to_build_a_debuggable_iphone))
+- Brandon Azad - KTRW: The journey to build a debuggable iPhone ([Blog Post](https://projectzero.google/2019/10/ktrw-journey-to-build-debuggable-iphone.html) and [Video](https://media.ccc.de/v/36c3-10806-ktrw_the_journey_to_build_a_debuggable_iphone))
 
 **Control Flow Integrity**
 
-- Brandon Azad - [Examining Pointer Authentication on the iPhone XS](https://googleprojectzero.blogspot.com/2019/02/examining-pointer-authentication-on.html)
+- Brandon Azad - [Examining Pointer Authentication on the iPhone XS](https://projectzero.google/2019/02/examining-pointer-authentication-on.html)
 - Qualcomm Product Security - [Pointer Authentication on ARMv8.3](https://www.qualcomm.com/media/documents/files/whitepaper-pointer-authentication-on-armv8-3.pdf)
 - Roberto Avanzi - The QARMA Block Cipher Family ([Paper](https://eprint.iacr.org/2016/444.pdf) and [Presentation](https://www.nuee.nagoya-u.ac.jp/labs/tiwata/fse2017/slides/05-02.pdf))
 - Roberto Avanzi - [Crypto that is Light to Accept](https://web.archive.org/web/20201216030432/http://tce.webee.eedev.technion.ac.il/wp-content/uploads/sites/8/2016/05/light-crypto-public-2016.04.20.pdf)
@@ -87,6 +86,7 @@ My own doing:
 
 - blacktop - [Anatomy of Lockdown Mode](https://github.com/blacktop/presentations/blob/main/0x41con_2023/PDF/AnatomyOfLockdownMode.pdf)
 - Csaba Fitzl - [Launch and Environment Constraints Deep Dive](https://theevilbit.github.io/posts/launch_constraints_deep_dive/)
+- Moritz Steffin and Jiska Classen - [A Deep Dive into SPTM, TXM, and Exclaves](https://arxiv.org/pdf/2510.09272)
 
 **Web**
 
@@ -94,7 +94,7 @@ My own doing:
 
 **Remote Targets**
 
-- Natalie Silvanovich - [The Fully Remote Attack Surface of the iPhone](https://googleprojectzero.blogspot.com/2019/08/the-fully-remote-attack-surface-of.html)
+- Natalie Silvanovich - [The Fully Remote Attack Surface of the iPhone](https://projectzero.google/2019/08/the-fully-remote-attack-surface-of.html)
 
 **Hardware**
 
@@ -106,7 +106,7 @@ My own doing:
 **SEP**
 
 - Tarjei Mandt, Mathew Solnik, David Wang - [Demystifying the  Secure Enclave Processor](https://www.blackhat.com/docs/us-16/materials/us-16-Mandt-Demystifying-The-Secure-Enclave-Processor.pdf)
-- David Wang, Chris Wade - [SEPOS: A Guided Tour](https://data.hackinn.com/ppt/2018%E8%85%BE%E8%AE%AF%E5%AE%89%E5%85%A8%E5%9B%BD%E9%99%85%E6%8A%80%E6%9C%AF%E5%B3%B0%E4%BC%9A/SEPOS%EF%BC%9AA%20Guided%20Tour.pdf)
+- David Wang, Chris Wade - [SEPOS: A Guided Tour](https://github.com/antoniozekic/papers_and_slides/blob/main/SEPOS%20A%20Guided%20Tour.pdf)
 
 **Bootloader**
 
@@ -125,13 +125,13 @@ My own doing:
 - Jonathan Levin - TaiG 8.1.3 - 8.4 (Part [One](http://www.newosxbook.com/articles/28DaysLater.html) and [Two](http://www.newosxbook.com/articles/HIDeAndSeek.html))
 - Jonathan Levin - [Who needs task_for_pid anyway?](http://newosxbook.com/articles/PST2.html)
 - qwertyoruiopz - [About the “tpwn” Local Privilege Escalation](https://web.archive.org/web/20160131055957/http://blog.qwertyoruiop.com/?p=69)
-- Ian Beer - [task_t considered harmful](https://googleprojectzero.blogspot.ch/2016/10/taskt-considered-harmful.html)
+- Ian Beer - [task_t considered harmful](https://projectzero.google/2016/10/taskt-considered-harmful.html)
 - jndok - [Exploiting Pegasus on OS X](https://jndok.github.io/2016/10/04/pegasus-writeup/)
 - Siguza - [Exploiting Pegasus on iOS](https://blog.siguza.net/cl0ver/)
 - Ian Beer - mach_portal ([write-up](https://project-zero.issues.chromium.org/issues/42452496#comment3) and [presentation slides](https://project-zero.issues.chromium.org/action/issues/42452496/attachments/59037116?download=false))
-- Ian Beer - [Exception-oriented exploitation on iOS](https://googleprojectzero.blogspot.ch/2017/04/exception-oriented-exploitation-on-ios.html)
+- Ian Beer - [Exception-oriented exploitation on iOS](https://projectzero.google/2017/04/exception-oriented-exploitation-on-ios.html)
 - Jonathan Levin - [Phœnix](http://newosxbook.com/files/PhJB.pdf)
-- Gal Beniamini - Over The Air (Parts [One](https://googleprojectzero.blogspot.ch/2017/09/over-air-vol-2-pt-1-exploiting-wi-fi.html), [Two](https://googleprojectzero.blogspot.ch/2017/10/over-air-vol-2-pt-2-exploiting-wi-fi.html) and [Three](https://googleprojectzero.blogspot.ch/2017/10/over-air-vol-2-pt-3-exploiting-wi-fi.html))
+- Gal Beniamini - Over The Air (Parts [One](https://projectzero.google/2017/09/over-air-vol-2-pt-1-exploiting-wi-fi.html), [Two](https://projectzero.google/2017/10/over-air-vol-2-pt-2-exploiting-wi-fi.html) and [Three](https://projectzero.google/2017/10/over-air-vol-2-pt-3-exploiting-wi-fi.html))
 - Siguza - [v0rtex](https://blog.siguza.net/v0rtex/)
 - Ian Beer - [async_wake_ios](https://project-zero.issues.chromium.org/issues/42450458#comment4)
 - Siguza - [IOHIDeous](https://blog.siguza.net/IOHIDeous/)
@@ -141,25 +141,25 @@ My own doing:
 - xerub - [De Rebus Antiquis](https://xerub.github.io/ios/iboot/2018/05/10/de-rebus-antiquis.html)
 - Ian Beer - [multi_path](https://project-zero.issues.chromium.org/issues/42450613#comment4)
 - Brandon Azad - [blanket](https://github.com/bazad/blanket)
-- Brandon Azad - [voucher_swap](https://googleprojectzero.blogspot.com/2019/01/voucherswap-exploiting-mig-reference.html)
+- Brandon Azad - [voucher_swap](https://projectzero.google/2019/01/voucherswap-exploiting-mig-reference.html)
 - iBSparkes - [MachSwap](https://sparkes.zone/blog/ios/2019/04/30/machswap-ios-12-kernel-exploit.html)
-- Ian Beer - [Splitting atoms in XNU](https://googleprojectzero.blogspot.com/2019/04/splitting-atoms-in-xnu.html)
-- Natalie Silvanovich - [The Many Possibilities of CVE-2019-8646](https://googleprojectzero.blogspot.com/2019/08/the-many-possibilities-of-cve-2019-8646.html)
-- Google Project Zero - [A very deep dive into iOS Exploit chains found in the wild](https://googleprojectzero.blogspot.com/2019/08/a-very-deep-dive-into-ios-exploit.html)
-  - Ian Beer - Parts [One](https://googleprojectzero.blogspot.com/2019/08/in-wild-ios-exploit-chain-1.html), [Two](https://googleprojectzero.blogspot.com/2019/08/in-wild-ios-exploit-chain-2.html), [Three](https://googleprojectzero.blogspot.com/2019/08/in-wild-ios-exploit-chain-3.html), [Four](https://googleprojectzero.blogspot.com/2019/08/in-wild-ios-exploit-chain-4.html), [Five](https://googleprojectzero.blogspot.com/2019/08/in-wild-ios-exploit-chain-5.html) and [Implant Teardown](https://googleprojectzero.blogspot.com/2019/08/implant-teardown.html)
-  - Samuel Groß - [JSC Exploits](https://googleprojectzero.blogspot.com/2019/08/jsc-exploits.html)
+- Ian Beer - [Splitting atoms in XNU](https://projectzero.google/2019/04/splitting-atoms-in-xnu.html)
+- Natalie Silvanovich - [The Many Possibilities of CVE-2019-8646](https://projectzero.google/2019/08/the-many-possibilities-of-cve-2019-8646.html)
+- Google Project Zero - [A very deep dive into iOS Exploit chains found in the wild](https://projectzero.google/2019/08/a-very-deep-dive-into-ios-exploit.html)
+  - Ian Beer - Parts [One](https://projectzero.google/2019/08/in-wild-ios-exploit-chain-1.html), [Two](https://projectzero.google/2019/08/in-wild-ios-exploit-chain-2.html), [Three](https://projectzero.google/2019/08/in-wild-ios-exploit-chain-3.html), [Four](https://projectzero.google/2019/08/in-wild-ios-exploit-chain-4.html), [Five](https://projectzero.google/2019/08/in-wild-ios-exploit-chain-5.html) and [Implant Teardown](https://projectzero.google/2019/08/implant-teardown.html)
+  - Samuel Groß - [JSC Exploits](https://projectzero.google/2019/08/jsc-exploits.html)
 - a1exdandy - [Technical analysis of the checkm8 exploit](https://habr.com/en/company/dsec/blog/472762/)
-- Ned Williamson - [SockPuppet](https://googleprojectzero.blogspot.com/2019/12/sockpuppet-walkthrough-of-kernel.html)
+- Ned Williamson - [SockPuppet](https://projectzero.google/2019/12/sockpuppet-walkthrough-of-kernel.html)
 - littlelailo - Tales of old: untethering iOS 11 ([Video](https://media.ccc.de/v/36c3-11034-tales_of_old_untethering_ios_11) and [Basic Rundown](https://github.com/JakeBlair420/Spice/blob/master/README.md))
-- Samuel Groß - Remote iPhone Exploitation (Parts [One](https://googleprojectzero.blogspot.com/2020/01/remote-iphone-exploitation-part-1.html), [Two](https://googleprojectzero.blogspot.com/2020/01/remote-iphone-exploitation-part-2.html) and [Three](https://googleprojectzero.blogspot.com/2020/01/remote-iphone-exploitation-part-3.html))
+- Samuel Groß - Remote iPhone Exploitation (Parts [One](https://projectzero.google/2020/01/remote-iphone-exploitation-part-1.html), [Two](https://projectzero.google/2020/01/remote-iphone-exploitation-part-2.html) and [Three](https://projectzero.google/2020/01/remote-iphone-exploitation-part-3.html))
 - Siguza - [cuck00](https://blog.siguza.net/cuck00/)
 - Justin Sherman - [used_sock](https://jsherman212.github.io/2020/02/06/used_sock.html)
-- Samuel Groß - [Fuzzing ImageIO](https://googleprojectzero.blogspot.com/2020/04/fuzzing-imageio.html)
+- Samuel Groß - [Fuzzing ImageIO](https://projectzero.google/2020/04/fuzzing-imageio.html)
 - Siguza - [Psychic Paper](https://blog.siguza.net/psychicpaper/)
-- Brandon Azad - [One Byte to rule them all](https://googleprojectzero.blogspot.com/2020/07/one-byte-to-rule-them-all.html)
-- Brandon Azad - [The core of Apple is PPL: Breaking the XNU kernel's kernel](https://googleprojectzero.blogspot.com/2020/07/the-core-of-apple-is-ppl-breaking-xnu.html)
+- Brandon Azad - [One Byte to rule them all](https://projectzero.google/2020/07/one-byte-to-rule-them-all.html)
+- Brandon Azad - [The core of Apple is PPL: Breaking the XNU kernel's kernel](https://projectzero.google/2020/07/the-core-of-apple-is-ppl-breaking-xnu.html)
 - windknown - [Attack Secure Boot of SEP](https://github.com/windknown/presentations/blob/master/Attack_Secure_Boot_of_SEP.pdf)
-- Ian Beer - [An iOS zero-click radio proximity exploit odyssey](https://googleprojectzero.blogspot.com/2020/12/an-ios-zero-click-radio-proximity.html)
+- Ian Beer - [An iOS zero-click radio proximity exploit odyssey](https://projectzero.google/2020/12/an-ios-zero-click-radio-proximity.html)
 - Alex Plaskett - [Apple macOS 6LowPAN Vulnerability](https://alexplaskett.github.io/CVE-2020-9967/)
 - Luca Moro - [Analysis and exploitation of the iOS kernel vulnerability CVE-2021-1782](https://www.synacktiv.com/publications/analysis-and-exploitation-of-the-ios-kernel-vulnerability-cve-2021-1782)
 - Alex Plaskett - [XNU Kernel Memory Disclosure](https://alexplaskett.github.io/CVE-2021-30660/)
@@ -175,27 +175,30 @@ My own doing:
 - xerub - [The Bear in the Arena](http://www.phrack.org/issues/70/12.html#article)
 - Linus Henze - [Fugu14](https://raw.githubusercontent.com/LinusHenze/Fugu14/master/Writeup.pdf)
 - Justin Sherman - [Popping iOS <=14.7 with IOMFB](https://jsherman212.github.io/2021/11/28/popping_ios14_with_iomfb.html)
-- Ian Beer & Samuel Groß - [A deep dive into an NSO zero-click iMessage exploit](https://googleprojectzero.blogspot.com/2021/12/a-deep-dive-into-nso-zero-click.html)
-- Ian Beer & Samuel Groß - [FORCEDENTRY: Sandbox Escape](https://googleprojectzero.blogspot.com/2022/03/forcedentry-sandbox-escape.html)
-- Ian Beer - [CVE-2021-30737, @xerub's 2021 iOS ASN.1 Vulnerability](https://googleprojectzero.blogspot.com/2022/04/cve-2021-30737-xerubs-2021-ios-asn1.html)
-- Ian Beer - [CVE-2021-1782, an iOS in-the-wild vulnerability in vouchers](https://googleprojectzero.blogspot.com/2022/04/cve-2021-1782-ios-in-wild-vulnerability.html)
-- Ivan Fratric - [DER Entitlements: The (Brief) Return of the Psychic Paper](https://googleprojectzero.blogspot.com/2023/01/der-entitlements-brief-return-of.html)
+- Ian Beer & Samuel Groß - [A deep dive into an NSO zero-click iMessage exploit](https://projectzero.google/2021/12/a-deep-dive-into-nso-zero-click.html)
+- Ian Beer & Samuel Groß - [FORCEDENTRY: Sandbox Escape](https://projectzero.google/2022/03/forcedentry-sandbox-escape.html)
+- Ian Beer - [CVE-2021-30737, @xerub's 2021 iOS ASN.1 Vulnerability](https://projectzero.google/2022/04/cve-2021-30737-xerubs-2021-ios-asn1.html)
+- Ian Beer - [CVE-2021-1782, an iOS in-the-wild vulnerability in vouchers](https://projectzero.google/2022/04/cve-2021-1782-ios-in-wild-vulnerability.html)
+- Ivan Fratric - [DER Entitlements: The (Brief) Return of the Psychic Paper](https://projectzero.google/2023/01/der-entitlements-brief-return-of.html)
 - Félix Poulin-Bélanger - [kfd](https://github.com/felix-pb/kfd#where-to-find-detailed-write-ups-for-the-exploits)
 - Asahi Lina - [AGX Exploit](https://asahilina.net/agx-exploit/)
 - Gergely Kalman - [librarian - a macOS TCC bypass in Music and TV](https://gergelykalman.com/CVE-2023-38571-a-macOS-TCC-bypass-in-Music-and-TV.html)
-- Ian Beer - [An analysis of an in-the-wild iOS Safari WebContent to GPU Process exploit](https://googleprojectzero.blogspot.com/2023/10/an-analysis-of-an-in-the-wild-ios-safari-sandbox-escape.html)
+- Ian Beer - [An analysis of an in-the-wild iOS Safari WebContent to GPU Process exploit](https://projectzero.google/2023/10/an-analysis-of-an-in-the-wild-ios-safari-sandbox-escape.html)
 - DFSEC - [That's FAR-out, Man](https://blog.dfsec.com/ios/2023/11/19/thats-far-out-man/)
 - Mickey Jin - [xpcroleaccountd Root Privilege Escalation](https://jhftss.github.io/CVE-2023-42942-xpcroleaccountd-Root-Privilege-Escalation/)
 - Alfie CG - [Trigon: developing a deterministic kernel exploit for iOS](https://alfiecg.uk/2025/03/01/Trigon.html)
 - Alfie CG & opa334 - [The state of iOS jailbreaking in 2025](https://raw.githubusercontent.com/alfiecg24/Presentations/main/The%20State%20of%20iOS%20Jailbreaking%20in%202025.pdf)
 - Siguza - [tachy0n](https://blog.siguza.net/tachy0n/)
+- littlelailo - [Deep dive and technical analysis of the Coruna exploit framework](https://littlelailo.github.io/writeups/coruna.html)
+- gracecondition - [DirtySlide - root on macOS from one missing bounds check](https://gracecondition.github.io/posts/dirtyslide/)
+- Alfie CG - [Quark: bypassing PPL through the eye of the debugger](https://alfiecg.uk/2026/12/16/Quark)
 
 ## Other Lists
 
 - qwertyoruiopz - iOS Reverse Engineering ([Wiki](https://github.com/kpwn/iOSRE/tree/master/wiki) and [Papers](https://github.com/kpwn/iOSRE/tree/master/resources/papers))
 - Google Project Zero - [All the bugs Ian Beer has killed](https://project-zero.issues.chromium.org/issues?q=reporter:(ianbeer@google.com)&s=created_time:desc)
 - Google Project Zero - [All Apple bugs](https://project-zero.issues.chromium.org/issues?q=customfield1352808:Apple&s=created_time:desc)
-- Google Project Zero - [A survey of recent iOS kernel exploits](https://googleprojectzero.blogspot.com/2020/06/a-survey-of-recent-ios-kernel-exploits.html)
+- Google Project Zero - [A survey of recent iOS kernel exploits](https://projectzero.google/2020/06/a-survey-of-recent-ios-kernel-exploits.html)
 
 ## Community
 
